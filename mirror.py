@@ -48,7 +48,9 @@ def verify(apk, version):
 def copy_release(tag, release, existing, latest, work):
     version = tag[1:]
     files = digests(release)
-    names = set(files) - {'SHA256SUMS'}
+    # The original single-file checksum stays accessible for existing v1.3.9 links.
+    extras = {'SHA256SUMS.original'} if tag == 'v1.3.9' else set()
+    names = set(files) - {'SHA256SUMS'} - extras
     check(names and names <= {f'Talkveo-{version}.apk', f'Watapztrs-{version}.apk',
                               'chatbridge-universal.apk'} and 'SHA256SUMS' in files, 'Unexpected files')
     check(len({files[n] for n in names}) == 1, 'APK aliases differ')
