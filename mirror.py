@@ -35,9 +35,9 @@ def digests(release):
 
 def verify(apk, version):
     tools = Path(os.environ['ANDROID_HOME']) / 'build-tools'
-    sdk = max((p for p in tools.iterdir() if re.fullmatch(r'\d+\.\d+\.\d+', p.name)),
-              key=lambda p: tuple(map(int, p.name.split('.'))))
+    sdk = tools / '35.0.0'
     result = run(sdk / 'apksigner', 'verify', '--print-certs', apk)
+    print([line for line in result.splitlines() if 'SHA-256 digest:' in line], flush=True)
     check(re.findall(r'^Signer #\d+ certificate SHA-256 digest: (\w+)$', result, re.M)
           == [CERT], 'Unexpected signing key')
     info = run(sdk / 'aapt', 'dump', 'badging', apk).splitlines()[0]
