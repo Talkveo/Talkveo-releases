@@ -10,4 +10,6 @@ Android package: `io.github.openparalleluniverse.chatbridge`
 
 Signing certificate SHA-256: `0660184e19b2b1ec793339402ebe613c2be2e8fb5f9d300d67608bf6c068b651`
 
-During migration, releases are mirrored from [the original update channel](https://github.com/Hconk/Watapztrs-release/releases). The mirror checks the APK signature, version, package name and checksums before publishing. Existing installations can continue using the original channel.
+从 1.3.10 开始，应用仅从本仓库获取更新。旧版本请直接安装最新的 Talkveo APK，保留原应用和数据。
+
+Starting with 1.3.10, in-app updates use this repository only. Install the latest Talkveo APK over the existing app to keep your data.
